@@ -116,7 +116,6 @@ A learning log for tracking my basic Python learning progress, including the top
 | Functions with Parameters and Return Values |
 | Lambda Functions |
 | Variable Scope |
-| Return Keyword |
 
 **Learning Log :**
 >
@@ -133,6 +132,7 @@ A learning log for tracking my basic Python learning progress, including the top
 | | Lambda with map() | `map()` applies a function to every item in a collection (list or tuple). <br> It is useful when want to change or process every item. <br> `variable_map = map(lambda parameters : process, iterable)`|---|
 | | Lambda with filter() | `filter()` selects items that match a condition (list or tuple). <br> It keeps items when the condition is True. <br> `variable_filter = map(lambda parameters : condition, iterable)` |---|
 | | Lambda with sorted() | `sorted()` sorts items in a specific order in list of dictionary and can use key to choose the sorting rule. <br> `variable_sorted = sorted(iterable, key=lambda item: item["key"], reverse=False)` <br> `key=` Sorting key <br> `lambda` Create a small function <br> `item` is parameter receive one item <br> `item["key"]` get value in key to specify <br> `reverse=False` changes the sorting direction. `False` less -> more `Ture` more -> less |
+| 2026.11.29 | Variable Scope | Scope is the area where a variable can be used in a program. Scope helps us understand where variables are created and where they can be used. <br> Types of Scope <br> Local - variable inside a function. <br> Global - variable outside a function.<br> - function can read a global variable. <br> `Global` Keyword  - allows function to change global variable.|---|
 |---|---|---|---|
 
 **Code Practice :**
