@@ -70,11 +70,20 @@ def nextCount(current):
     current += 1
     return current
 
+# Part E : Top Jobs (sorted + lambda)
+variable_sorted = sorted(job_logs, key=lambda item: item["rows"], reverse=True)
+top_3_jobs = variable_sorted[:3]
+for item in top_3_jobs:
+    job = item['job']
+    rows = item['rows']
+    print(f"{job} | rows {rows}")
 
-# Test
-print(alert_count)
-print(addAlert())
-print(addAlert())
-print(alert_count)
-print(nextCount(0))
-print(nextCount(5))
+# Part F : Failed Jobs และ Big Success Jobs (filter + lambda)
+failed_jobs = list(filter(lambda x : x['status'] == "FAILED", job_logs))
+print(failed_jobs)
+variable_filter = list(filter(lambda y : y['status'] == "SUCCESS" and isBigLoad(rows), job_logs))
+print(variable_filter)
+
+# Part G : Short Names (map + lambda)
+variable_map = list(map(lambda item : item["job"].replace("load_", "") , job_logs))
+print(variable_map)
