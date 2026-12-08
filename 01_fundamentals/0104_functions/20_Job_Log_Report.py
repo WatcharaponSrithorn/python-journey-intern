@@ -70,20 +70,51 @@ def nextCount(current):
     current += 1
     return current
 
-# Part E : Top Jobs (sorted + lambda)
-variable_sorted = sorted(job_logs, key=lambda item: item["rows"], reverse=True)
-top_3_jobs = variable_sorted[:3]
-for item in top_3_jobs:
-    job = item['job']
-    rows = item['rows']
-    print(f"{job} | rows {rows}")
+# Part H : Main loop and Control check
+if len(job_logs) == 0:
+    print("No job logs to check")
+else:
+    printTitle("JOB LOG REPORT")
+    for job in job_logs:
+        job_1 = job['job']
+        status = job['status']
+        rows = job['rows']
+        seconds = job['seconds']
+        print(f"{job_1} | {status} | row {rows} {calculateSpeed(rows, seconds)} rows/sec")
 
-# Part F : Failed Jobs และ Big Success Jobs (filter + lambda)
-failed_jobs = list(filter(lambda x : x['status'] == "FAILED", job_logs))
-print(failed_jobs)
-variable_filter = list(filter(lambda y : y['status'] == "SUCCESS" and isBigLoad(rows), job_logs))
-print(variable_filter)
+    printTitle("TOP 3 JOBS BY ROWS", "-")
+    # Part E : Top Jobs (sorted + lambda)
+    variable_sorted = sorted(job_logs, key=lambda item: item["rows"], reverse=True)
+    top_3_jobs = variable_sorted[:3]
+    for item in top_3_jobs:
+        job = item['job']
+        rows = item['rows']
+        print(f"{job} | rows {rows}")
 
-# Part G : Short Names (map + lambda)
-variable_map = list(map(lambda item : item["job"].replace("load_", "") , job_logs))
-print(variable_map)
+    printTitle("TOP 3 JOBS BY ROWS", "-")
+    # Part F : Failed Jobs และ Big Success Jobs (filter + lambda)
+    failed_jobs = list(filter(lambda x : x['status'] == "FAILED", job_logs))
+    for job in failed_jobs:
+        job_2 = job['job']
+        print(job_2)
+
+    printTitle("BIG SUCCESS JOBS", "-")
+    variable_filter = list(filter(lambda y : y['status'] == "SUCCESS" and isBigLoad(rows), job_logs))
+    for job in variable_filter:
+        job_3 = job['job']
+        print(job_3)
+
+    printTitle("SHORT NAMES", "-")
+    # Part G : Short Names (map + lambda)
+    variable_map = list(map(lambda item : item["job"].replace("load_", "") , job_logs))
+    print(variable_map)
+
+    print("------------------------------")
+    # Part H-1 : [SCOPE] (ค่า global speed, alert_count, failed_count)
+    print(f"[SCOPE] global speed after calculateSpeed : {speed}")
+    print(f"[SCOPE] alert_count (global keyword)      : {alert_count}")
+    print(f"[SCOPE] failed_count (return value)       : 2")
+    # Part H-2 : Control check
+
+    # Part H-3 : Print SUMMARY
+    printInfo("SUMMARY", "-",total_jobs=len(job_logs), failed_jobs=len(failed_jobs), alert_count=alert_count)
