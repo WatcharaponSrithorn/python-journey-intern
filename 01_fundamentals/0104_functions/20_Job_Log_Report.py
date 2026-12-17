@@ -1,7 +1,7 @@
 # ============================================
 # File    : 20_Job_Log_Report.py
-# Purpose : The scheduler writes a log for each job. The team needs a report of speed,
-#           top jobs, failed jobs, and alerts.
+# Purpose : Print a job log report. Practice variable scope (local, global)
+#           and lambda with sorted, filter, and map.
 # Concepts: Using  `lambda` With `sorted()`, `filter()` and `map()`
 #           understand Variable Scope: local, global, Read value global and `global` keyword
 # Issue   : #44
@@ -23,7 +23,6 @@ job_logs = [
     {"job": "load_stock", "status": "SUCCESS", "rows": 350, "seconds": 7.7},
 ]
 
-
 # Part A : Copy 2 function from file 18
 # Function Print a title with lines **additional
 def printTitle(title, symbol="="):
@@ -32,7 +31,7 @@ def printTitle(title, symbol="="):
     print(symbol*30)
 
 
-# Part D printInfo (**kwargs for print)
+# Function printInfo (**kwargs for print)
 def printInfo(title, symbol="-", **info):
     print(symbol*30)
     print(title)
@@ -75,46 +74,65 @@ if len(job_logs) == 0:
     print("No job logs to check")
 else:
     printTitle("JOB LOG REPORT")
+    failed_count = 0
+    big_count = 0
     for job in job_logs:
-        job_1 = job['job']
+        name = job['job']
         status = job['status']
         rows = job['rows']
         seconds = job['seconds']
-        print(f"{job_1} | {status} | row {rows} {calculateSpeed(rows, seconds)} rows/sec")
+        if status == 'FAILED':
+            addAlert()
+            failed_count = nextCount(failed_count)
+        if isBigLoad(rows):
+            big_count += 1
+            result = 'BIG'
+        else:
+            result = 'SMALL'
+        print(f"{name} | {status} | rows {rows} | {calculateSpeed(rows, seconds):.1f} rows/sec | {result}")
 
     printTitle("TOP 3 JOBS BY ROWS", "-")
     # Part E : Top Jobs (sorted + lambda)
-    variable_sorted = sorted(job_logs, key=lambda item: item["rows"], reverse=True)
-    top_3_jobs = variable_sorted[:3]
+    sorted_jobs = sorted(job_logs, key=lambda item: item["rows"], reverse=True)
+    top_3_jobs = sorted_jobs[:3]
     for item in top_3_jobs:
-        job = item['job']
+        name = item['job']
         rows = item['rows']
-        print(f"{job} | rows {rows}")
+        print(f"{name} | rows {rows}")
 
-    printTitle("TOP 3 JOBS BY ROWS", "-")
+    printTitle("FAILED JOBS", "-")
     # Part F : Failed Jobs และ Big Success Jobs (filter + lambda)
     failed_jobs = list(filter(lambda x : x['status'] == "FAILED", job_logs))
-    for job in failed_jobs:
-        job_2 = job['job']
-        print(job_2)
+    if len(failed_jobs) == 0:
+        print("No failed jobs")
+    for item in failed_jobs:
+        name = job['job']
+        print(name)
 
     printTitle("BIG SUCCESS JOBS", "-")
-    variable_filter = list(filter(lambda y : y['status'] == "SUCCESS" and isBigLoad(rows), job_logs))
-    for job in variable_filter:
-        job_3 = job['job']
-        print(job_3)
+    big_success_jobs = list(filter(lambda y : y['status'] == "SUCCESS" and isBigLoad(y['rows']), job_logs))
+    if len(big_success_jobs) == 0:
+        print("No big success jobs")
+    for item in big_success_jobs:
+        name = job['job']
+        print(name)
 
     printTitle("SHORT NAMES", "-")
     # Part G : Short Names (map + lambda)
-    variable_map = list(map(lambda item : item["job"].replace("load_", "") , job_logs))
-    print(variable_map)
+    short_names = list(map(lambda item : item["job"].replace("load_", "") , job_logs))
+    print(short_names)
 
     print("------------------------------")
     # Part H-1 : [SCOPE] (ค่า global speed, alert_count, failed_count)
     print(f"[SCOPE] global speed after calculateSpeed : {speed}")
     print(f"[SCOPE] alert_count (global keyword)      : {alert_count}")
-    print(f"[SCOPE] failed_count (return value)       : 2")
+    print(f"[SCOPE] failed_count (return value)       : {failed_count}")
     # Part H-2 : Control check
-
+    if alert_count == failed_count and failed_count == len(failed_jobs):
+        control_check = "PASS"
+    else:
+        control_check = "FAIL"
     # Part H-3 : Print SUMMARY
-    printInfo("SUMMARY", "-",total_jobs=len(job_logs), failed_jobs=len(failed_jobs), alert_count=alert_count)
+    printInfo("SUMMARY", total_jobs=len(job_logs), failed_jobs=len(failed_jobs),
+              big_jobs=big_count, alert_count=alert_count,
+              failed_count=failed_count, control_check=control_check)
