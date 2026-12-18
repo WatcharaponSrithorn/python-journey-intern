@@ -54,9 +54,7 @@ def calculateSpeed(rows, seconds):
     speed = 0
     if seconds > 0:
         speed = rows / seconds
-        return speed
-    else:
-        return speed
+    return speed
 
 # Part D : Function Alert Counter (global keyword เทียบกับ return)
 # Method A (Use global)
@@ -93,33 +91,29 @@ else:
 
     printTitle("TOP 3 JOBS BY ROWS", "-")
     # Part E : Top Jobs (sorted + lambda)
-    sorted_jobs = sorted(job_logs, key=lambda item: item["rows"], reverse=True)
+    sorted_jobs = sorted(job_logs, key=lambda top_job: top_job["rows"], reverse=True)
     top_3_jobs = sorted_jobs[:3]
-    for item in top_3_jobs:
-        name = item['job']
-        rows = item['rows']
-        print(f"{name} | rows {rows}")
+    for top_job in top_3_jobs:
+        print(f"{top_job['job']} | rows {top_job['rows']}")
 
     printTitle("FAILED JOBS", "-")
     # Part F : Failed Jobs และ Big Success Jobs (filter + lambda)
-    failed_jobs = list(filter(lambda x : x['status'] == "FAILED", job_logs))
+    failed_jobs = list(filter(lambda failed_job: failed_job['status'] == "FAILED", job_logs))
     if len(failed_jobs) == 0:
         print("No failed jobs")
-    for item in failed_jobs:
-        name = job['job']
-        print(name)
+    for failed_job  in failed_jobs:
+        print(failed_job['job'])
 
     printTitle("BIG SUCCESS JOBS", "-")
-    big_success_jobs = list(filter(lambda y : y['status'] == "SUCCESS" and isBigLoad(y['rows']), job_logs))
+    big_success_jobs = list(filter(lambda big_job: big_job['status'] == "SUCCESS" and isBigLoad(big_job['rows']), job_logs))
     if len(big_success_jobs) == 0:
         print("No big success jobs")
-    for item in big_success_jobs:
-        name = job['job']
-        print(name)
+    for big_job in big_success_jobs:
+        print(big_job['job'])
 
     printTitle("SHORT NAMES", "-")
     # Part G : Short Names (map + lambda)
-    short_names = list(map(lambda item : item["job"].replace("load_", "") , job_logs))
+    short_names = list(map(lambda job: job["job"].replace("load_", ""), job_logs))
     print(short_names)
 
     print("------------------------------")
